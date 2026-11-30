@@ -48,8 +48,6 @@ The tool is primarily useful in stages B and C, with a supporting role in stage 
 | C – Integrate building systems | Supports coordination between architectural and indoor-environment design by repeating the screening after changes to room layouts or windows. |
 | D – Detail and communicate the final design | Provides a traceable room table and summary counts for reporting the final screening results, including unresolved issues and limitations. |
 
-Comparisons between alternatives require separate runs and interpretation of the exported results. The tool does not automatically generate or modify design alternatives.
-
 ### Relevant subjects
 
 Architectural design teams can use the results to review room layouts and window provision. Indoor-environment and daylight specialists can use the screening to identify rooms requiring detailed daylight assessment. BIM and PM/ICT teams can use the GlobalIds and review statuses to coordinate model checks and communicate findings.
