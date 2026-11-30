@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 - Per-function output only
+
+- Updated runall.py to call analyse_model directly without the deleted daylight package.
+- Fixed imports for the renamed src/main.py function modules.
+- Write only the 13 per-function JSON files; no combined report or console summary.
+- Preserve the optional --results-dir root and existing historical files.
+- Updated regression tests; all nine pass. Room screening statuses from the deleted
+  formatter are no longer produced. Analysis data remains in analyse_model's JSON.
+
 ## 2026-11-23
 
 - Copied the A4 daylight screening into `daylight/src`, preserving the existing

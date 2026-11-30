@@ -11,19 +11,19 @@ import ifcopenshell.guid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from daylight.src.main import analyse
+from analyse_model.src.main import analyse_model as analyse
 from function_outputs import collect_results, write_function_results
 from common.registry import FUNCTION_NAMES
 from common._recording import ACTIVE_RECORDS
-from runall import save_result
+from runall import run_analyses
 
 
 class StructureTests(unittest.TestCase):
     def test_each_function_has_its_own_module(self):
         self.assertEqual(len(FUNCTION_NAMES), 13)
         for name in FUNCTION_NAMES:
-            path = ROOT / name / 'src' / (name + '.py')
-            functions = [n.name for n in ast.parse(path.read_text()).body if isinstance(n, ast.FunctionDef)]
+            path = ROOT / name / 'src' / 'main.py'
+            functions = [n.name for n in ast.parse(path.read_text(encoding='utf-8-sig')).body if isinstance(n, ast.FunctionDef)]
             self.assertEqual(functions, [name])
 
     def test_calls_are_saved_and_combined_without_changing_analysis(self):
@@ -40,17 +40,15 @@ class StructureTests(unittest.TestCase):
         self.assertEqual(records['run_ifc_analysis']['status'], 'not_called')
         self.assertIsNone(ACTIVE_RECORDS.get())
         with tempfile.TemporaryDirectory() as directory:
-            output = save_result(result, Path(directory) / 'results')
             write_function_results(result, Path(directory))
-            combined = json.loads(output.read_text())
             for name in FUNCTION_NAMES:
                 individual = Path(directory) / name / 'results' / f'result_{name}.json'
-                self.assertEqual(json.loads(individual.read_text()), combined['function_results'][name])
+                self.assertEqual(json.loads(individual.read_text()), result['function_results'][name])
             second = collect_results(analyse, ifcopenshell.file(schema='IFC4'))
             write_function_results(second, Path(directory))
             self.assertEqual(second['function_results']['get_space_area']['call_count'], 0)
             self.assertNotEqual(second['run_id'], result['run_id'])
-            self.assertTrue(output.exists())
+            self.assertEqual(len(list(Path(directory).rglob('*.json'))), 13)
 
     def test_cli_from_another_directory_and_input_preservation(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -64,8 +62,10 @@ class StructureTests(unittest.TestCase):
                                      capture_output=True, text=True)
             self.assertEqual(process.returncode, 0, process.stderr)
             files = list((root / 'output').rglob('*.*'))
-            self.assertEqual(len(files), 14)
-            self.assertTrue(all(p.suffix == '.json' for p in files))
+            self.assertEqual(len(files), 13)
+            self.assertEqual({p.relative_to(root / 'output').as_posix() for p in files},
+                             {f'{name}/results/result_{name}.json' for name in FUNCTION_NAMES})
+            self.assertEqual(process.stdout, '')
             self.assertEqual(before, source.read_bytes())
 
     def test_import_does_not_create_outputs(self):

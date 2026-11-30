@@ -2,14 +2,14 @@ from common._recording import recorded
 import ifcopenshell
 import ifcopenshell.geom
 import ifcopenshell.util.unit
-from A4.get_storey_for_element.src.main import get_storey_for_element
-from A4.detect_elevation_scale.src.main import detect_elevation_scale
-from A4.get_storey_elevations.src.main import get_storey_elevations
-from A4.determine_storey_by_elevation.src.main import determine_storey_by_elevation
-from A4.get_element_bbox.src.main import get_element_bbox
-from A4.find_windows_by_geometry.src.main import find_windows_by_geometry
-from A4.get_space_area.src.main import get_space_area
-from A4.get_window_area.src.main import get_window_area
+from get_storey_for_element.src.main import get_storey_for_element
+from detect_elevation_scale.src.main import detect_elevation_scale
+from get_storey_elevations.src.main import get_storey_elevations
+from determine_storey_by_elevation.src.main import determine_storey_by_elevation
+from get_element_bbox.src.main import get_element_bbox
+from find_windows_by_geometry.src.main import find_windows_by_geometry
+from get_space_area.src.main import get_space_area
+from get_window_area.src.main import get_window_area
 from common.constants import RELEVANT_TYPES
 
 

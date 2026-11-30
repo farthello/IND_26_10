@@ -2,7 +2,7 @@ from common._recording import recorded
 import ifcopenshell
 import ifcopenshell.geom
 import ifcopenshell.util.unit
-from analyse_model.src.analyse_model import analyse_model
+from analyse_model.src.main import analyse_model
 
 
 @recorded

@@ -1,26 +1,11 @@
+﻿"""Run the modular IFC analysis and write only per-function JSON results."""
+
 import argparse
-import json
-import tempfile
-from datetime import datetime, timezone
 from pathlib import Path
 
-from daylight.src.main import analyse as screen_daylight
+from analyse_model.src.main import analyse_model
 from settings import MODEL_PATH
 from function_outputs import collect_results, write_function_results
-
-ANALYSES = {"daylight": screen_daylight}
-
-
-def save_result(result, results_dir):
-    # Reject unsupported values before creating a run folder.
-    content = json.dumps(result, indent=2, allow_nan=False)
-    results_dir = Path(results_dir)
-    results_dir.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_dir = Path(tempfile.mkdtemp(prefix=f"run-{timestamp}-", dir=results_dir))
-    output = run_dir / "result.json"
-    output.write_text(content + "\n", encoding="utf-8")
-    return output
 
 
 def main():
@@ -32,7 +17,7 @@ def main():
     parser.add_argument(
         "--results-dir",
         type=Path,
-        help="Optional output root; writes <root>/<analysis-name>/run-.../result.json",
+        help="Optional output root; writes <root>/<function>/results/result_<function>.json",
     )
     args = parser.parse_args()
     if args.model is None:
@@ -51,23 +36,10 @@ def main():
 
 
 def run_analyses(model, results_dir=None):
-    for name, analyse in ANALYSES.items():
-        result = collect_results(analyse, model)
-        destination = (
-            Path(__file__).resolve().parent / "results"
-            if results_dir is None else Path(results_dir) / name
-        )
-        output = save_result(result, destination)
-        function_root = (Path(__file__).resolve().parent
-                         if results_dir is None else Path(results_dir))
-        write_function_results(result, function_root)
-        print(f"{name}: Result saved to: {output.resolve()}")
-        if name == "daylight":
-            summary = result["summary"]
-            print(f"Daylight: {summary['total_rooms']} rooms; "
-                  f"{summary['windows_assigned']}/{summary['total_windows']} windows assigned.")
-            if not result["rooms"]:
-                print("No rooms found.")
+    result = collect_results(analyse_model, model)
+    function_root = (Path(__file__).resolve().parent
+                     if results_dir is None else Path(results_dir))
+    write_function_results(result, function_root)
 
 
 if __name__ == "__main__":

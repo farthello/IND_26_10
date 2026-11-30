@@ -1,10 +1,10 @@
 from common._recording import recorded
-from get_storey_for_element.src.get_storey_for_element import get_storey_for_element
-from determine_storey_by_elevation.src.determine_storey_by_elevation import determine_storey_by_elevation
-from get_element_bbox.src.get_element_bbox import get_element_bbox
-from bbox_intersects_2d.src.bbox_intersects_2d import bbox_intersects_2d
-from bbox_contains_point_2d.src.bbox_contains_point_2d import bbox_contains_point_2d
-from distance_2d.src.distance_2d import distance_2d
+from get_storey_for_element.src.main import get_storey_for_element
+from determine_storey_by_elevation.src.main import determine_storey_by_elevation
+from get_element_bbox.src.main import get_element_bbox
+from bbox_intersects_2d.src.main import bbox_intersects_2d
+from bbox_contains_point_2d.src.main import bbox_contains_point_2d
+from distance_2d.src.main import distance_2d
 
 
 @recorded
