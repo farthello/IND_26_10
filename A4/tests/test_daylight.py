@@ -35,7 +35,7 @@ class AnalysisTests(unittest.TestCase):
             files = {p.relative_to(directory).as_posix() for p in Path(directory).rglob('*') if p.is_file()}
             output = next((Path(directory) / 'analyse_model/results').glob('run-*/result.json'))
             expected_functions = {'analyse_model', 'get_storey_elevations',
-                                  'detect_elevation_scale', 'find_windows_by_geometry'}
+                                  'detect_elevation_scale', 'find_windows_by_geometry', 'format_results'}
             self.assertEqual(files, {f'{name}/results/{output.parent.name}/result.json' for name in expected_functions})
             record = json.loads(output.read_text())
             self.assertEqual(record['call_count'], 1)

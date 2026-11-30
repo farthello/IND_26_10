@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from analyse_model.src.main import analyse_model
+from format_results.src.main import format_results
 from settings import MODEL_PATH
 from function_outputs import collect_results, write_function_results
 
@@ -36,7 +37,7 @@ def main():
 
 
 def run_analyses(model, results_dir=None):
-    result = collect_results(analyse_model, model)
+    result = collect_results(analyse_model, model, formatter=format_results)
     function_root = (Path(__file__).resolve().parent
                      if results_dir is None else Path(results_dir))
     write_function_results(result, function_root)

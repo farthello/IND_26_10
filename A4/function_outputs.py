@@ -9,11 +9,13 @@ from common._recording import ACTIVE_RECORDS
 from common.registry import FUNCTION_NAMES
 
 
-def collect_results(analyse, model):
+def collect_results(analyse, model, formatter=None):
     records = {name: {"calls": []} for name in FUNCTION_NAMES}
     token = ACTIVE_RECORDS.set(records)
     try:
         result = analyse(model)
+        if formatter is not None:
+            result = formatter(result)
     finally:
         ACTIVE_RECORDS.reset(token)
     records = {name: record for name, record in records.items() if record["calls"]}

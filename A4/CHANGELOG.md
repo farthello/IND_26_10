@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 - JSON presentation function
+
+- Added format_results/src/main.py with readable room rows, room ratios, screening
+  statuses, summary counts, units and screening limitations.
+- Run the formatter after analyse_model within the same recording session.
+- Save its result in format_results/results/run-<timestamp>-<id>/result.json;
+  presentation data is under calls[0].output, matching other function records.
+- Preserve raw analysis results and use the same run ID for all function outputs.
+
 ## 2026-11-30 - Save only executed functions
 
 - Removed the unused run_ifc_analysis wrapper and registry entry.

@@ -20,7 +20,7 @@ from runall import run_analyses
 
 class StructureTests(unittest.TestCase):
     def test_each_function_has_its_own_module(self):
-        self.assertEqual(len(FUNCTION_NAMES), 12)
+        self.assertEqual(len(FUNCTION_NAMES), 13)
         for name in FUNCTION_NAMES:
             path = ROOT / name / 'src' / 'main.py'
             functions = [n.name for n in ast.parse(path.read_text(encoding='utf-8-sig')).body if isinstance(n, ast.FunctionDef)]
@@ -70,7 +70,7 @@ class StructureTests(unittest.TestCase):
             self.assertEqual(process.returncode, 0, process.stderr)
             files = list((root / 'output').rglob('*.*'))
             expected_functions = {'analyse_model', 'get_storey_elevations',
-                                  'detect_elevation_scale', 'find_windows_by_geometry'}
+                                  'detect_elevation_scale', 'find_windows_by_geometry', 'format_results'}
             self.assertEqual(len(files), len(expected_functions))
             run_folders = {p.parent.name for p in files}
             self.assertEqual(len(run_folders), 1)
