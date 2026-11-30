@@ -35,6 +35,29 @@ Window-to-floor ratio (%) = 100 × assigned window area / room floor area
 
 For example, a relevant room with a floor area of 30 m² and 2.4 m² of assigned window area has an 8% ratio and receives `FAIL`, provided its required area data is available. This is an illustrative calculation, not a result from the model.
 
+## Advanced Building Design
+
+### Relevant stages
+
+The tool is primarily useful in stages B and C, with a supporting role in stage D.
+
+| Stage | Application of the tool |
+| --- | --- |
+| A – Analyse needs and develop strategies | Can support an initial assessment of an existing benchmark model, provided spaces, windows and area information are available. |
+| B – Design and analyse options | Screens separately exported design alternatives to compare window-to-floor-area ratios and identify rooms requiring changes or further investigation. |
+| C – Integrate building systems | Supports coordination between architectural and indoor-environment design by repeating the screening after changes to room layouts or windows. |
+| D – Detail and communicate the final design | Provides a traceable room table and summary counts for reporting the final screening results, including unresolved issues and limitations. |
+
+### Relevant subjects
+
+Architectural design teams can use the results to review room layouts and window provision. Indoor-environment and daylight specialists can use the screening to identify rooms requiring detailed daylight assessment. BIM and PM/ICT teams can use the GlobalIds and review statuses to coordinate model checks and communicate findings.
+
+### Required model information
+
+The model must contain `IfcSpace` and `IfcWindow` entities, usable geometry and placement information for matching windows to rooms, floor-area quantities, and window areas or overall dimensions. Model units and storey information support area conversion and spatial matching. Descriptive room names are needed for the current keyword-based room-use classification.
+
+The detailed sources and fallback methods are listed under “IFC information used”.
+
 ## IFC information used
 
 | Information | Source and use |
@@ -122,3 +145,4 @@ python -B -m unittest discover -s A4/tests
 ```
 
 The tests cover module structure, repeated function-call recording, JSON serialization, command-line execution, preservation of model inputs and previous results, and screening statuses. These checks verify software behaviour; representative room quantities and window assignments still need comparison with the source model.
+
