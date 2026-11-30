@@ -4,17 +4,36 @@ Therefore you may want to edit (commit changes to) the README.md in the main pat
 
 ## Your learning experience for the concept you focused on.
 - Identify your own level at the beginning of this course and where you ended 
+
+
 - What else do you still need to learn? 
+
+
 - how you might use OpenBIM in the future?
+To further develop programs with incorporated tools that recive ifc data with more specific focus on further promoting the reuse elements of construction materials and purpose use.
+
 
 ## Your process of developing the tutorial
 - Did the process of the course enable you to answer or define questions that you might need later for thesis?
+
+
 - Would you have preferred to have been given less choice in the use cases?
+
+
 - Was the number of tools for the course ok - should we have more or less? - if so which ones would you leave out?
+
+We considered 4 tools in total, with 2 versions of our tool in A4 and A2 considering daylight with floor area where we experimented with the different results we wanted from our tool.
+1 tool was considered for the first assignement A1, where we defined a specific problem with the understanding of floor area, contributing to a drafted tool with the purpose of solving that issue, however it could be left out for future course runs.
+
 
 ## (As a group) summary of the feedback you received on your tutorial
 - did the tool address the use case you identified?
+The tutorial developed in assignment A3, regarded the use of the IfcOpenShell package, that is available to use through the python language.  
+According to the recived feedback on our turtorial, our topic was considered quite relevant for future beginners to OpenBIM working with IFC elements, as the tutorial gave a guide to installing the IfcOpenShell package and described some of it's core properties, use of functions and extraction of IFC data.  
+
 - What stage does the tool you created work in Advanced Building Design? ( Stage A, B, C and/ or D).
+As we described in A3
+
 
 ## (Individual) Your future for Advanced use of OpenBIM
 - are you likely to use OpenBIM tools in your thesis?
@@ -26,7 +45,7 @@ Joachim
 ## (Individual) Wrap up
 - conclude the journey through A1-A5
 Rasmus
-Elin
+Elin: bpmn
 Joachim
 
 ### Delivery
