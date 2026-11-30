@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -11,10 +11,8 @@ import ifcopenshell.guid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from analyse_model.src.main import analyse_model
-from common.registry import FUNCTION_NAMES
 from common._recording import ACTIVE_RECORDS
 from runall import run_analyses
-from run_ifc_analysis.src.main import run_ifc_analysis
 
 
 class AnalysisTests(unittest.TestCase):
@@ -35,8 +33,10 @@ class AnalysisTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             run_analyses(ifcopenshell.file(schema="IFC4"), directory)
             files = {p.relative_to(directory).as_posix() for p in Path(directory).rglob('*') if p.is_file()}
-            self.assertEqual(files, {f'{name}/results/result_{name}.json' for name in FUNCTION_NAMES})
-            output = Path(directory) / 'analyse_model/results/result_analyse_model.json'
+            output = next((Path(directory) / 'analyse_model/results').glob('run-*/result.json'))
+            expected_functions = {'analyse_model', 'get_storey_elevations',
+                                  'detect_elevation_scale', 'find_windows_by_geometry'}
+            self.assertEqual(files, {f'{name}/results/{output.parent.name}/result.json' for name in expected_functions})
             record = json.loads(output.read_text())
             self.assertEqual(record['call_count'], 1)
             self.assertEqual(record['calls'][0]['output']['total_rooms'], 0)
@@ -54,12 +54,6 @@ class AnalysisTests(unittest.TestCase):
         write.assert_not_called()
         self.assertIsNone(ACTIVE_RECORDS.get())
 
-    def test_path_wrapper_uses_renamed_module(self):
-        with tempfile.TemporaryDirectory() as directory:
-            source = Path(directory) / 'model.ifc'
-            ifcopenshell.file(schema="IFC4").write(str(source))
-            result = run_ifc_analysis(str(source))
-            self.assertEqual(result['total_rooms'], 0)
 
 
 if __name__ == "__main__":

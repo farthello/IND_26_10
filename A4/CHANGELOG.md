@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-30 - Save only executed functions
+
+- Removed the unused run_ifc_analysis wrapper and registry entry.
+- Save JSON only for functions called during the current run; retain conditional
+  geometry helpers for models that need them.
+- Preserve timestamped run folders and historical outputs.
+
+## 2026-11-30 - Preserve per-function run history
+
+- Restore the template layout under each function: results/run-<UTC-time>-<run-id>/result.json.
+- All function outputs from one execution share the same run folder name and run ID.
+- Preserve previous runs and existing flat JSON files; no combined report is written.
+
 ## 2026-11-30 - Per-function output only
 
 - Updated runall.py to call analyse_model directly without the deleted daylight package.

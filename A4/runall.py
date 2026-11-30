@@ -1,4 +1,4 @@
-﻿"""Run the modular IFC analysis and write only per-function JSON results."""
+"""Run the modular IFC analysis and write only per-function JSON results."""
 
 import argparse
 from pathlib import Path
@@ -17,7 +17,7 @@ def main():
     parser.add_argument(
         "--results-dir",
         type=Path,
-        help="Optional output root; writes <root>/<function>/results/result_<function>.json",
+        help="Optional output root; writes <root>/<function>/results/run-<timestamp>-<id>/result.json",
     )
     args = parser.parse_args()
     if args.model is None:
