@@ -1,9 +1,9 @@
-
-In this final assignment you will use the peer feedback to your tutorials to write a brief reflection on:
+      
+Your delivery should tie together A3-A5 - And from a users/readers point of view we like to see dedicated references to each of the assignements' outcomes.
+Therefore you may want to edit (commit changes to) the README.md in the main path of your project account to point at A3-A5 (A1-A2 is optional), or write a small intro to the Project Reflection and wrap-up that clearly links to each of the sub deliveries in those assignments. 
 
 ## Your learning experience for the concept you focused on.
 - Identify your own level at the beginning of this course and where you ended 
-
 - What else do you still need to learn? 
 - how you might use OpenBIM in the future?
 
@@ -19,18 +19,21 @@ In this final assignment you will use the peer feedback to your tutorials to wri
 ## (Individual) Your future for Advanced use of OpenBIM
 - are you likely to use OpenBIM tools in your thesis?
 - are you likely to use OpenBIM tools in your professsional life in the next 10 years?
+Rasmus
+Elin
+Joachim
 
 ## (Individual) Wrap up
 - conclude the journey through A1-A5
+Rasmus
+Elin
+Joachim
 
 ### Delivery
 
 Requirements:
 + [x] **Markdown-formated report: Describing your Project Reflection: upload link to your Github report on Learn**
-+ [X] **If you use the Skylab model please do NOT upload it at github**
 + [X] **If you use another .ifc model please upload in the folder structure at github as described in the beginning of the assignment**
-      
-Your delivery should tie together A3-A5 - And from a users/readers point of view we like to see dedicated references to each of the assignements' outcomes.
-Therefore you may want to edit (commit changes to) the README.md in the main path of your project account to point at A3-A5 (A1-A2 is optional), or write a small intro to the Project Reflection and wrap-up that clearly links to each of the sub deliveries in those assignments. 
+
 
 + [x] Use github to upload A5 as a (or linked through) markdown formatted file
