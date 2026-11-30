@@ -1,59 +1,109 @@
-# A4 - IFC daylight screening tool
+# A4_B — daylight analysis split by function
 
-## Problem and source
-Our A2 use case concerns assessing the relationship between window area and floor area in occupied spaces. The work builds on Group 10's automated daylight calculations and our investigation of Building 308. A manual room-by-room check is time-consuming, and the information may be spread across different IFC entities and quantity sets.
+A4_B copies A4_A and splits its 13 daylight analysis functions into individual
+modules. A4_A remains unchanged. Historical files that Windows would not allow
+copying are listed in `copy_report.json`; the source and accessible history were
+copied. Existing `daylight/results` files are historical and are not updated.
 
-## What the tool does
-The script reads an IFC model, matches windows to spaces using geometry, extracts floor and window areas, and calculates window-to-floor-area ratios. It produces a room-level CSV table and a terminal summary with the number of rooms screened, flagged and requiring review. The accompanying notebook displays these as tables and summaries. There is no GUI.
+## Run
 
-This is a **screening tool**, not a complete BR18 daylight verification. The default threshold is 10%, but compliance requires verifying the applicable calculation method and assumptions. Window area is not necessarily equivalent to the relevant glass area; geometry-based assignments and room-use classifications also require review.
-
-## Description of the tool
-
-
-# Instructions to run the tool
-## Requirements
-
-Run `A4/main.py` in your IDE, or run the following from the repository root:
+From the repository root:
 
 ```powershell
-.\.venv\Scripts\python.exe A4/main.py
+.\.venv\Scripts\python.exe A4_B/runall.py
 ```
 
-With no arguments, the tool reads `model/B308X.ifc` and saves `results.csv` and
-`results.xlsx` in the current user's Downloads folder (`~/Downloads`),
-regardless of the working directory. You can also run `python main.py` from
-inside `A4`, or `python -m A4.main` from the repository root.
-To choose another model or output location, use
-`python A4/main.py "path/to/model.ifc" --output "path/to/results.csv"`
-from the repository root. Relative arguments are resolved from the working directory.
-Python, `ifcopenshell`, `numpy`; `pandas` and `jupyter` for the demonstration notebook.
+The default IFC is configured in `settings.py`. Override it with:
 
-```bash
-pip install ifcopenshell numpy pandas jupyter
-python main.py "path/to/B308X.ifc" --output results.csv
-jupyter notebook tutorial.ipynb
+```powershell
+.\.venv\Scripts\python.exe A4_B/runall.py "model/B308X.ifc"
 ```
 
-Place the IFC file on your computer. Do not commit it to the A3 repository. Change `model_path` in the notebook to match its location.
+Install dependencies from `requirements.txt` if needed.
 
-## Outputs
-`results.csv` includes storey, room name and use, floor area, window area, number of windows, ratio, and screening status (`OK`, `FAIL`, `REVIEW USE`, `MISSING AREA`, or `N/A`). The notebook shows the same room table and a summary by screening status.
+## Structure
 
-## Use in Advanced Building Design stages
-The tool is most relevant during design assessment and development, when room layouts and window dimensions can still be adjusted. Architecture and building physics / indoor-climate teams could use it. A precise stage designation (A–D) should be aligned with the A2 workflow before submission.
+```text
+A4_B/
+  runall.py
+  settings.py
+  daylight/
+    src/
+    results/
+  get_space_area/
+    src/
+      get_space_area.py
+    results/
+      result_get_space_area.json
+  get_window_area/
+    src/
+      get_window_area.py
+    results/
+      result_get_window_area.json
+  ... (13 function folders alongside daylight)
+  common/
+    constants.py
+    registry.py
+    _recording.py
+  results/
+    run-<UTC-time>-<unique-suffix>/
+      result.json
+```
 
-## Which subjects might use it?
+Every function from the original `daylight_analysis.py` has one folder containing
+a `src` subfolder with that single function and a `results` subfolder for its JSON. Imports express dependencies
+between functions. The old `daylight/src/daylight_analysis.py` now only re-exports
+these functions for compatibility. Presentation and screening statuses remain in
+`daylight/src/analysis_formatted.py`.
 
+## Individual and combined results
 
+Each function JSON contains its name, run ID, status, call count, and a `calls`
+list. Every call records its inputs and output. Repeated calls (for each window,
+room, or geometry comparison) are preserved rather than overwriting each other.
+IFC entities become references containing numeric ID, type, GlobalId and name;
+NumPy arrays become lists. Models/settings become descriptive metadata, not full
+copies. Recorded data is for inspection, not automatic execution replay.
 
-## IFC information required
-- `IfcSpace` objects with identifiable room names/use and floor-area quantities.
-- `IfcWindow` objects with area quantities or width and height.
-- Valid spatial geometry and storey information to associate windows with rooms.
-- Consistent IFC units and usable geometry representations.
+A function not needed by the current model is marked `not_called`, with an empty
+call list. In particular, `run_ifc_analysis` is a path-based convenience wrapper;
+the runner opens the model once and calls `analyse_model`, so that wrapper is not
+called. A returned `null` is a real recorded return value, distinct from no call.
 
-An IDS should validate the **presence** of required entities and properties. It cannot by itself guarantee correct geometric assignments or the accuracy of the resulting daylight screening. Add the validated IDS file to this folder before submission.
+The combined `results/run-.../result.json` includes the original daylight fields
+(`rooms`, `summary`, `room_details`, threshold and limitations), plus a `run_id`
+and `function_results` mapping containing all 13 individual records.
 
-## Limitations and further checks
-Room-use classification is keyword-based. The matching algorithm uses bounding geometry, which can misassign windows in complex models. Areas extracted from IFC are not independently verified. Review missing quantities, unassigned windows and borderline results manually. The script does not simulate daylight, solar shading or interior illuminance.
+Function-folder JSON files are replaced on each successful run. The combined
+file preserves that run's complete records, so earlier runs remain available.
+Matching run IDs let you detect files from different runs. If writing fails,
+partial output may remain; only successful completion confirms all files were
+written. An analysis exception stops execution before writing new results.
+Detailed call recording can make the combined JSON much larger than A4_A's.
+
+`--results-dir <folder>` places individual files under `<folder>/<function>/results/`
+and the combined file under `<folder>/daylight/run-.../`. This allows isolated
+runs without changing the files in the project function folders.
+
+Importing modules and calling `analyse(model)` directly do not write files.
+Recording is enabled only by `collect_results`; output is managed by the runner.
+
+## Limitations
+
+Calculations and the 10% screening threshold are preserved from A4_A. This is
+window-to-floor-area screening, not complete daylight compliance verification.
+Areas may include frames. Geometry matching, heuristic storey scaling, missing
+geometry and room-use keywords require review. Splitting the functions does not
+correct those existing limitations. Record the model version and code revision
+when sharing a result. No automatic publishing occurs.
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s A4_B/tests
+```
+
+Tests cover single-function modules, repeated calls, JSON output, unchanged
+models, standalone imports, command-line execution and screening statuses.
+
+Based on A4_A and the course Week 11 IFC starter / Working Together example.
