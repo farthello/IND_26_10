@@ -60,12 +60,12 @@ The tool we first considered developing was a window to floor area calculation, 
 
 ### Joachim
 
-- **Identify your own level at the beginning of this course and where you ended. (A)**
-- At the beginning of the course, I would primarily have categorised myself as a Modeller, given my previous experience with Revit and Bonsai. Throughout the course, I have progressed towards becoming an Analyst, with a better understanding of how to extract, process and utilise IFC data for specific engineering problems.
-- **What else do you still need to learn? (A)**
-- I would like to further develop my understanding of the IFC data structure and improve my Python programming skills, particularly in relation to developing more robust and adaptable tools that can handle more IFC models than the ones we used.
-- **How might you use OpenBIM in the future? (A)**
-- I can see myself using OpenBIM to develop customised engineering tools in situations where existing software does not provide the desired functionality and output. This could involve automating calculations, extracting and processing model data or performing specific design and compliance checks.
+- **Identify your own level at the beginning of this course and where you ended.**
+At the beginning of the course, I would primarily have categorised myself as a Modeller, given my previous experience with Revit and Bonsai. Throughout the course, I have progressed towards becoming an Analyst, with a better understanding of how to extract, process and utilise IFC data for specific engineering problems.
+- **What else do you still need to learn?**
+I would like to further develop my understanding of the IFC data structure and improve my Python programming skills, particularly in relation to developing more robust and adaptable tools that can handle more IFC models than the ones we used.
+- **How might you use OpenBIM in the future?**
+I can see myself using OpenBIM to develop customised engineering tools in situations where existing software does not provide the desired functionality and output. This could involve automating calculations, extracting and processing model data or performing specific design and compliance checks.
 
 <!-- Previously written reflection:
 
