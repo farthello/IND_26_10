@@ -89,6 +89,7 @@ materials and building elements.
 **Elin:**
 
 **Joachim:**
+**(A)** Although I have not yet decided on a topic for my master's thesis, I believe the process of defining a use case in A2, identifying the necessary information and translating this into a functional tool could be valuable. These concepts are applicable beyond OpenBIM and could help me establish a structured workflow in order to define the questions i want to be answering in my thesis.
 
 ### Would you have preferred to have been given less choice in the use cases?
 
@@ -97,8 +98,11 @@ materials and building elements.
 **Elin:**
 
 **Joachim:**
+**(A)** Initially, I was apprehensive about the amount of freedom we were given and would have preferred a more clearly defined direction, as that is what I was used to in other courses. However, as the course progressed, I began to appreciate the flexibility of defining our own use case and exploring an area of personal interest.
 
 ### Was the number of tools for the course appropriate? Which ones would you leave out?
+Tror de mener tools ift til ting vi brugte til at løse opgaverne, så github, python IFCopenshell osv..
+
 
 We considered four tools or tool concepts in total, including two versions of our tool in A4 and the daylight-related tool concept in A2, where we experimented with the different results we wanted to obtain from our tool.
 
@@ -111,6 +115,7 @@ Although this initial tool could potentially be left out in future course runs, 
 **Elin:**
 
 **Joachim:**
+**(A)** I think the number of tools introduced throughout the course was appropriate, and I would not necessarily leave any of them out. However, I would have appreciated slightly more guidance and practical examples at the beginning of the course to gain a better understanding of how to utilise the tools before working with them independently.
 
 
 
