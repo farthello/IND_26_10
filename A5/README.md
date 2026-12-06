@@ -73,7 +73,7 @@ If i had to define it specifically, I think i could use it to further develop to
 ### Did the process of the course enable you to answer or define questions that you might need later for your thesis?
 
 **Rasmus:**
-**(A)** I am not decided on a topic for my masters' thesis, but I am sure that OpenBIM will be relevant. The BPMN diagrams I am even more confident I will use, as defining the flow of information allowed me to more easily spot gaps and processes in our tool, which I found valuable. 
+**(A)** I have not yet decided on a topic for my master's thesis, but I can see OpenBIM being relevant depending on the project. One thing I am particularly confident I will use is BPMN diagrams. Defining the flow of information helped me identify gaps and missing steps in our tool, and I think this approach could be equally useful when planning more complex workflows in future projects.
 
 **Elin:**
 Not necessarily any specific questions for my master's thesis, as I have yet to decide on a topic, but it has given me some ideas in terms of how I could go about answering them. Especially when looking back at previous projects, where much of the time was spent manually collecting and processing data, I can see how some of the methods introduced throughout this course could've been beneficial.
@@ -84,7 +84,7 @@ Not necessarily any specific questions for my master's thesis, as I have yet to 
 ### Would you have preferred to have been given less choice in the use cases?
 
 **Rasmus:**
-**(A)** At first, it was difficult to find a good idea, and steer the tool in the right direction. However, it also allowed us to be more creative and explore personal interest, which ultimately mean we could design a better tool. 
+**(A)** No, I think the freedom to choose our own use case was valuable. Initially, it was difficult to find a good idea and decide which direction to take the tool. However, the freedom also allowed us to be more creative and explore our personal interests, which made the development process more interesting and gave us more ownership of the final result.
 
 **Elin:**
 No, i quite liked the freedom we were given in terms of defining our own use case. I did, however, find the structure of the course somewhat confusing at times, especially in the beginning when i didn't quite understand what we were working towards. Though in its own way it worked, as we gradually gained an understanding of the purpose of the different assignments through doing them.
