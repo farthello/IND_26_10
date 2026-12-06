@@ -99,8 +99,6 @@ materials and building elements.
 **(A)** Initially, I was apprehensive about the amount of freedom we were given and would have preferred a more clearly defined direction, as that is what I was used to in other courses. However, as the course progressed, I began to appreciate the flexibility of defining our own use case and exploring an area of personal interest.
 
 ### Was the number of tools for the course appropriate? Which ones would you leave out?
-Tror de mener tools ift til ting vi brugte til at løse opgaverne, så github, python IFCopenshell osv..
-
 
 We considered four tools or tool concepts in total, including two versions of our tool in A4 and the daylight-related tool concept in A2, where we experimented with the different results we wanted to obtain from our tool.
 
