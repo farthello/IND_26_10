@@ -45,7 +45,8 @@ The tool we first considered developing was a window to floor area calculation, 
 
 - **Identify your own level at the beginning of this course and where you ended.**
   
-**(A)** My experience with OpenBIM was before this course was mostly 
+**(A)** My experience with OpenBIM prior to this course was mostly in terms of exchanging building models between different software, like Bonsai, Grasshopper and Revit, where the extent of information I could utilise was determined by the software I was working in, so probably the level of a modeller, according to the given figure. 
+I believe i have throughout this course gained some of the competencies of an analyst, though I would not necessarily consider myself to be fully at that level yet.
 
 - **What else do you still need to learn?**
   
@@ -86,6 +87,7 @@ materials and building elements.
 
 **Elin:**
 
+
 **Joachim:**
 **(A)** Although I have not yet decided on a topic for my master's thesis, I believe the process of defining a use case in A2, identifying the necessary information and translating this into a functional tool could be valuable. These concepts are applicable beyond OpenBIM and could help me establish a structured workflow in order to define the questions i want to be answering in my thesis.
 
@@ -94,6 +96,7 @@ materials and building elements.
 **Rasmus:**
 
 **Elin:**
+**(A)** No, i quite liked the freedom we were given in terms of defining our own use case. I did, however, find the structure of the course somewhat confusing at times, especially in the beginning when i didn't quite understand what we were working towards. Though in its own way it worked, as we gradually gained an understanding of the purpose of the different assignments through doing them.
 
 **Joachim:**
 **(A)** Initially, I was apprehensive about the amount of freedom we were given and would have preferred a more clearly defined direction, as that is what I was used to in other courses. However, as the course progressed, I began to appreciate the flexibility of defining our own use case and exploring an area of personal interest.
@@ -188,12 +191,13 @@ Potentially, although, much like my answer regarding my thesis, this will depend
 
 **Elin:**
 
-<!--
-- Overall learning experience throughout A1-A5.
-- BPMN and workflow mapping.
-- Information exchange between tools and disciplines.
-- Main challenges and learning outcomes.
--->
+I found the structure of the course somewhat confusing, especially in the beginning, as I didn't quite see the correlation between what we were doing in the individual assignments and what we were supposed to end up with. However, now looking back at A1–A5, I think the structure worked in its own way, as we did end up with a working tool. Extra input to this is that I also quite appreciated the extent of material available on the course website, as it allowed us to explore things of interest on our own throughout the course, which ended up benifitting my learning.
+
+A quite interesting aspect of this course was learning about the possibilities of utilising the IFC data for purposes other than what the model was initially created for, and applying it on earlier experince, where the IFC data could've been a plus to have, as the data is always the same standard (for each IFC version, of course).
+
+I also found the concept of BPMN quite interesting, and the method of visuialising the code in itself made the understanding of what i was working with way faster, and this was not just for OpenBIM, but a concept as a means of visualising and developing methodologies in general.
+
+Though i believe my understanding of OpenBIM can still be improved, working with the actual program-constructing code behind the large modelling softwares, made me way more aware of how the softwares work, and how I can utilize this understanding for my own future developments/learnings throughout my studies.
 
 **Joachim:**
 
