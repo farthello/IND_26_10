@@ -12,25 +12,10 @@ Throughout A1-A5, we have worked with the extraction and analysis of IFC data, w
 
 The project developed from investigating floor-area quantities to defining a daylight-related use case, developing a tutorial and implementing an automated screening tool.
 
-## Your learning experience for the concept you focused on.
-
-- Identify your own level at the beginning of this course and where you ended 
-
-
-- What else do you still need to learn? 
-
-
-- how you might use OpenBIM in the future?
-To further develop programs with incorporated tools that recive ifc data with more specific focus on further promoting the reuse elements of construction materials and purpose use.
-
 
 ## Your process of developing the tutorial
 The tool we first considered developing was a window to floor area calculation, checking if the requirements for window to floor was 
 
-- Did the process of the course enable you to answer or define questions that you might need later for thesis?
-
-
-- Would you have preferred to have been given less choice in the use cases?
 
 
 ## Your learning experience for the concept you focused on
@@ -57,6 +42,19 @@ The tool we first considered developing was a window to floor area calculation, 
 - Areas for further learning.
 - Potential future applications.
 -->
+
+- **Identify your own level at the beginning of this course and where you ended.**
+  
+**(A)** My experience with OpenBIM was before this course was mostly 
+
+- **What else do you still need to learn?**
+  
+**(A)**
+
+- **How might you use OpenBIM in the future?**
+  
+**(A)** To further develop programs with incorporated tools that recive ifc data with more specific focus on further promoting the reuse elements of construction materials and purpose use.
+
 
 ### Joachim
 
