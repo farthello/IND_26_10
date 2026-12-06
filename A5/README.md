@@ -13,11 +13,6 @@ Throughout A1-A5, we have worked with the extraction and analysis of IFC data, w
 The project developed from investigating floor-area quantities to defining a daylight-related use case, developing a tutorial and implementing an automated screening tool.
 
 
-## Your process of developing the tutorial
-The tool we first considered developing was a window to floor area calculation, checking if the requirements for window to floor was 
-
-
-
 ## Your learning experience for the concept you focused on
 
 - Identify your own level at the beginning of this
@@ -27,12 +22,17 @@ The tool we first considered developing was a window to floor area calculation, 
 
 ### Rasmus
 
-<!-- Individual reflection:
-- Initial and final learning level.
-- Development of technical skills.
-- Areas for further learning.
-- Potential future applications.
--->
+- **Identify your own level at the beginning of this course and where you ended.**
+  
+**(A)** Before this course, I had completed 41927 (OpenBIM), so I was already familiar with IFC data. However, that course focused mainly on modelling and ensuring that the exported IFC data was correct, rather than analysing the data itself. I also had experience working with data analysis, primarily through Excel and my work, as well as several smaller Python projects. What was new to me was developing a tool collaboratively using GitHub and working directly with IFC data through Python. Throughout the course, I have therefore moved from primarily understanding IFC modelling to being able to extract and analyse the data for specific purposes.   
+
+- **What else do you still need to learn?**
+  
+**(A)** I still need to improve my programming skills, particularly when it comes to structuring larger projects and writing maintainable code. I would also like to become better at developing tools that are more general and not limited to a single use case or IFC model, as this was one of the challenges we encountered during the course.
+
+- **How might you use OpenBIM in the future?**
+  
+**(A)** My main interest in my studies is increasingly focused on Machine Learning, and I would like to explore how this could be combined with OpenBIM. For example, IFC models contain large amounts of structured building data that could be used to train models, identify patterns or investigate relationships between building characteristics that might not otherwise be obvious.
 
 ### Elin
 
@@ -83,6 +83,7 @@ materials and building elements.
 ### Did the process of the course enable you to answer or define questions that you might need later for your thesis?
 
 **Rasmus:**
+**(A)** I am not decided on a topic for my masters' thesis, but I am sure that OpenBIM will be relevant. The BPMN diagrams I am even more confident I will use, as defining the flow of information allowed me to more easily spot gaps and processes in our tool, which I found valuable. 
 
 **Elin:**
 
@@ -92,6 +93,7 @@ materials and building elements.
 ### Would you have preferred to have been given less choice in the use cases?
 
 **Rasmus:**
+**(A)** At first, it was difficult to find a good idea, and steer the tool in the right direction. However, it also allowed us to be more creative and explore personal interest, which ultimately mean we could design a better tool. 
 
 **Elin:**
 
@@ -107,6 +109,7 @@ One tool was considered for the first assignment, A1, where we defined a specifi
 Although this initial tool could potentially be left out in future course runs, it introduced us to some of the challenges associated with extracting and interpreting IFC quantities, which were also relevant to our daylight tool.
 
 **Rasmus:**
+**(A)** I think it is appropriate to develop multiple versions of a tool throughout the course. However, particularly in A4, several changes were introduced because of changes in the expected format and outputs from the course staff. It would have been helpful if these requirements had been established earlier, as we had already developed a complete version of our tool before having to make these adjustments.
 
 **Elin:**
 
@@ -148,8 +151,7 @@ The tool could also be utilised in stage A for the initial screening of an exist
 
 **Rasmus:**
 
-<!-- Potential thesis topics and applications
-of OpenBIM and automated IFC data analysis. -->
+For my master's thesis, I would like to work with Machine Learning within the building industry, and I can see OpenBIM being relevant to such a project. Machine Learning depends heavily on the availability and quality of data, and OpenBIM tools could help extract and structure large amounts of building information. However, as we experienced during this course, the quality and consistency of IFC data would still need to be evaluated before using it for further analysis.
 
 **Elin:**
 
@@ -163,8 +165,7 @@ Maybe, although this will largely depend on whether my thesis is centred around 
 
 **Rasmus:**
 
-<!-- Relevance to future professional interests
-and engineering tasks. -->
+Currently, I do not use OpenBIM at my workplace, and I do not expect it to become particularly relevant in my current position. However, if I were to change jobs, a company working with OpenBIM, data analysis and automated engineering tools would be highly attractive to me. I can see myself working with these technologies in the future, particularly if they involve combining building engineering with programming.
 
 **Elin:**
 
@@ -180,11 +181,11 @@ Potentially, although, much like my answer regarding my thesis, this will depend
 
 **Rasmus:**
 
-<!--
-- Overall learning experience throughout A1-A5.
-- Main challenges and learning outcomes.
-- Development of your understanding of OpenBIM.
--->
+Throughout A1–A5, I have gained a much better understanding of how OpenBIM can be used beyond modelling buildings. Before this course, I was familiar with IFC data, but I had not worked much with extracting and analysing it through Python. Developing our daylight screening tool gave me practical experience with this, as well as working collaboratively on a larger programming project using GitHub.
+
+One of the main challenges was developing a tool that could work with the available IFC data while also meeting the changing requirements throughout the course. I also found the process of defining our use case and developing BPMN diagrams useful, as it helped us understand the flow of information and identify missing steps before implementing the functions.
+
+My biggest takeaway has been seeing how OpenBIM can be combined with programming and data analysis to develop tools for specific engineering problems. This has also made me more interested in exploring how IFC data could be used in Machine Learning, which is an area I would like to focus more on in my future studies.
 
 **Elin:**
 
