@@ -1,29 +1,40 @@
-      
-Your delivery should tie together A3-A5 - And from a users/readers point of view we like to see dedicated references to each of the assignements' outcomes.
-Therefore you may want to edit (commit changes to) the README.md in the main path of your project account to point at A3-A5 (A1-A2 is optional), or write a small intro to the Project Reflection and wrap-up that clearly links to each of the sub deliveries in those assignments. 
-# A4 - IFC daylight screening
+# A5 - Project Reflection
 
 **Course:** DTU 41934 Advanced BIM  
 **Group:** 10  
 **Focus area:** Indoor - windows and natural light
+
 ## Summary
 
-Throughout A1-A5, we have worked with the extraction and analysis of IFC data, with a specific focus on daylight assessment and its application in building design.
+Throughout A1-A5, we have worked with the extraction and analysis of IFC data, with a specific focus on daylight assessment and its application in building design. Our project developed from investigating floor-area quantities to defining a daylight-related use case, developing a tutorial and implementing an automated screening tool, with the intention of avoiding overlap with tools previously developed for this course.
 
-The project developed from investigating floor-area quantities to defining a daylight-related use case, developing a tutorial and implementing an automated screening tool.
+*We had initially considered developing a tool for calculating the window-to-floor-area ratio. However, we discovered that a similar tool had already been developed in a previous course run, and as such, we ended up having to rethink our use case and consider how we could differentiate our tool from the existing ones.*
+
+In [A1 - Forensic BIM](../README.md), we were introduced to the extraction and interpretation of information from IFC models. Here, we specifically worked with floor-area quantities, which later became relevant to our daylight assessment.
+
+In [A2 - Use Case](../A2/README.md), we defined the purpose of our tool based on the BR18 10% method for daylight assessment. Through the development of our BPMN diagram and the definition of our information requirements, we identified what information was needed from the IFC model, how it should be processed and what we wanted to obtain from the tool.
+
+For [A3 - Teach](../A3/README.md), we further explored the use of the IfcOpenShell package through Python. In developing our tutorial, we worked with the identification of IFC entities, their properties and quantities, as well as the extraction and export of this information. These were functionalities that we would later need in the development of our own tool.
+
+In [A4 - Tool](../A4), we applied some of the functionalities explored in A3 to our use case, specifically through the extraction of room and window areas. An additional aspect we had to consider was how to associate the individual windows with their corresponding rooms, as extracting the quantities alone was not sufficient for carrying out the daylight assessment.
+
+In A5( :) ), we reflect on the development of our tool, the feedback received on our tutorial and our individual learning experiences throughout these assignments.
 
 
-## Your process of developing the tutorial
-The tool we first considered developing was a window to floor area calculation, checking if the requirements for window to floor was 
+### Assignment outcomes
 
+| Assignment | Outcome |
+| --- | --- |
+| A1 | [Investigation of IFC floor-area quantities](../README.md) |
+| A2 | [Use case, BPMN and information requirements](../A2/README.md) |
+| A3 | [IfcOpenShell tutorial](../A3/README.md) |
+| A3 | [Practical Jupyter Notebook](../A3/IFCopenshell_tutorial.ipynb) |
+| A4 | [Developed daylight screening tool](../A4) |
+| A5 | [Project reflection and individual learning outcomes](./README.md) |
 
 
 ## Your learning experience for the concept you focused on
 
-- Identify your own level at the beginning of this
-  course and where you ended.
-- What else do you still need to learn?
-- How might you use OpenBIM in the future?
 
 ### Rasmus
 
@@ -36,26 +47,18 @@ The tool we first considered developing was a window to floor area calculation, 
 
 ### Elin
 
-<!-- Individual reflection:
-- Initial and final learning level.
-- Development of technical skills.
-- Areas for further learning.
-- Potential future applications.
--->
-
 - **Identify your own level at the beginning of this course and where you ended.**
-  
-**(A)** My experience with OpenBIM prior to this course was mostly in terms of exchanging building models between different software, like Bonsai, Grasshopper and Revit, where the extent of information I could utilise was determined by the software I was working in, so probably the level of a modeller, according to the given figure. 
+
+My experience with OpenBIM prior to this course was mostly in terms of exchanging building models between different software, like Bonsai, Grasshopper and Revit, where the extent of information I could utilise was determined by the software I was working in, so probably the level of a modeller, according to the given figure. 
 I believe i have throughout this course gained some of the competencies of an analyst, though I would not necessarily consider myself to be fully at that level yet.
 
 - **What else do you still need to learn?**
   
-**(A)**
+I would probably need to learn the more of the extends and limitiations of IFC data, as I only had to oppertunity to work with it through an indoor themed perspective, as it was the focus of our group. I could see other aspects of building design being more difficult to tackle with IFC data only, as much of what we have worked with throughout the course has revolved around extracting information that is already available to us, but what if the information we need isn't there to begin with?
 
 - **How might you use OpenBIM in the future?**
-  
-**(A)** To further develop programs with incorporated tools that recive ifc data with more specific focus on further promoting the reuse elements of construction materials and purpose use.
 
+If i had to define it specifically, I think i could use it to further develop tools incorporating IFC data, with a more specific focus on promoting the reuse of concrete elements, as that is what i have experince researching. In my bachelor's thesis, we worked with NDT methods for assessing the reusability of existing concrete elements, which involved quite a substantial amount of documentation and interpretation of the results. It could be interesting to look into how the information obtained through these investigations could be incorporated into an IFC model, and whether parts of the assessment could then be carried out based on the guidelines and standards developed by Danish Standard.
 
 ### Joachim
 
@@ -71,22 +74,16 @@ I believe i have throughout this course gained some of the competencies of an an
   
 **(A)** I can see myself using OpenBIM to develop customised engineering tools in situations where existing software does not provide the desired functionality and output. This could involve automating calculations, extracting and processing model data or performing specific design and compliance checks.
 
-<!-- Previously written reflection:
-
-To further develop programs incorporating tools
-that receive IFC data, with a specific focus on
-promoting the reuse and repurposing of construction
-materials and building elements.
--->
 
 ## Your process of developing the tutorial
+
 
 ### Did the process of the course enable you to answer or define questions that you might need later for your thesis?
 
 **Rasmus:**
 
 **Elin:**
-
+Not necessarily any specific questions for my master's thesis, as I have yet to decide on a topic, but it has given me some ideas in terms of how I could go about answering them. Especially when looking back at previous projects, where much of the time was spent manually collecting and processing data, I can see how some of the methods introduced throughout this course could've been beneficial.
 
 **Joachim:**
 **(A)** Although I have not yet decided on a topic for my master's thesis, I believe the process of defining a use case in A2, identifying the necessary information and translating this into a functional tool could be valuable. These concepts are applicable beyond OpenBIM and could help me establish a structured workflow in order to define the questions i want to be answering in my thesis.
@@ -96,22 +93,19 @@ materials and building elements.
 **Rasmus:**
 
 **Elin:**
-**(A)** No, i quite liked the freedom we were given in terms of defining our own use case. I did, however, find the structure of the course somewhat confusing at times, especially in the beginning when i didn't quite understand what we were working towards. Though in its own way it worked, as we gradually gained an understanding of the purpose of the different assignments through doing them.
+No, i quite liked the freedom we were given in terms of defining our own use case. I did, however, find the structure of the course somewhat confusing at times, especially in the beginning when i didn't quite understand what we were working towards. Though in its own way it worked, as we gradually gained an understanding of the purpose of the different assignments through doing them.
 
 **Joachim:**
 **(A)** Initially, I was apprehensive about the amount of freedom we were given and would have preferred a more clearly defined direction, as that is what I was used to in other courses. However, as the course progressed, I began to appreciate the flexibility of defining our own use case and exploring an area of personal interest.
 
 ### Was the number of tools for the course appropriate? Which ones would you leave out?
 
-We considered four tools or tool concepts in total, including two versions of our tool in A4 and the daylight-related tool concept in A2, where we experimented with the different results we wanted to obtain from our tool.
-
-One tool was considered for the first assignment, A1, where we defined a specific problem regarding the interpretation of floor area. This contributed to a draft tool with the purpose of addressing that issue, however later discarded, as the focus of our group was changed.
-
-Although this initial tool could potentially be left out in future course runs, it introduced us to some of the challenges associated with extracting and interpreting IFC quantities, which were also relevant to our daylight tool.
 
 **Rasmus:**
 
 **Elin:**
+As we considered four tools or tool concepts in total, including two versions of our tool in A4 and the daylight-related tool concept in A2, where we experimented with the different results we wanted to obtain from our tool. One tool was considered for the first assignment, A1, where we defined a specific problem regarding the interpretation of floor area. This contributed to a draft tool with the purpose of addressing that issue, however later discarded, as the focus of our group was changed. Although this initial tool could potentially be left out in future course runs, it introduced us to some of the challenges associated with extracting and interpreting IFC quantities, which were also relevant to our daylight tool.
+
 
 **Joachim:**
 **(A)** I think the number of tools introduced throughout the course was appropriate, and I would not necessarily leave any of them out. However, I would have appreciated slightly more guidance and practical examples at the beginning of the course to gain a better understanding of how to utilise the tools before working with them independently.
@@ -119,9 +113,9 @@ Although this initial tool could potentially be left out in future course runs, 
 
 
 
-## (As a group) Summary of the feedback you received on your tutorial
+## Summary of the feedback you received on your tutorial
 
-- Did the tool address the use case you identified?
+### Did the tool address the use case you identified?
 
 The tutorial developed in assignment [A3](../A3/README.md) regarded the use of the IfcOpenShell package, which is available through the Python language.
 
@@ -171,7 +165,7 @@ and engineering tasks. -->
 
 **Elin:**
 
-It is difficult to say at this point, but I could see myself using OpenBIM in my professional life. In particular, I think it could be interesting to explore how IFC data could be used to address some of the challenges related to the reuse of concrete elements that we encountered during our bachelor's thesis, incorperating the standard requerements and guides developed already, etc. by Danish Standard, and developing them for calulative usage..
+It is difficult to say at this point, but I could see myself using OpenBIM in my professional life. In particular, I think it could be interesting to explore how IFC data could be used to address some of the challenges related to the reuse of concrete elements that I encountered during my bachelor's thesis, incorperating the standard requerements and guides developed already, etc. by Danish Standard, and developing them for calulative usage..
 
 **Joachim:**
 
